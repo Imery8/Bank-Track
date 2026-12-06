@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import BankIcon from '@/components/ui/BankIcon'
 import { createClient } from '@/lib/supabase/client'
 
 export default function Login() {
@@ -35,16 +36,8 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-blue-600 rounded-b-[2rem] px-4 pt-14 pb-20 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20">
-          <svg viewBox="112 112 288 288" className="h-10 w-10" fill="white" aria-hidden="true">
-            <path d="M256 128 L392 194 L120 194 Z" stroke="white" strokeWidth="16" strokeLinejoin="round" />
-            <rect x="136" y="206" width="240" height="20" rx="4" />
-            <rect x="152" y="240" width="32" height="100" rx="4" />
-            <rect x="208" y="240" width="32" height="100" rx="4" />
-            <rect x="272" y="240" width="32" height="100" rx="4" />
-            <rect x="328" y="240" width="32" height="100" rx="4" />
-            <rect x="120" y="352" width="272" height="30" rx="8" />
-          </svg>
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-white">
+          <BankIcon className="h-10 w-10" />
         </div>
         <h1 className="mt-4 text-3xl font-bold text-white">Bank Track</h1>
         <p className="mt-1 text-blue-100">Welcome back</p>

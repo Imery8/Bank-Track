@@ -45,54 +45,92 @@ export default function TransactionForm({ onSubmit, accountName }) {
     }
   }
 
+  const inputClass = 'block w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-base text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30'
+
+  const typeOptions = [
+    { value: 'debit', label: 'Expense/Purchase', hint: 'Debit' },
+    { value: 'credit', label: 'Add Money', hint: 'Credit' },
+  ]
+
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <h3 className="mb-5 text-lg font-bold text-gray-900">
         Add Transaction {accountName && `to ${accountName}`}
       </h3>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <fieldset>
+          <legend className="mb-1.5 block text-sm font-medium text-gray-700">Transaction Type</legend>
+          <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1">
+            {typeOptions.map((option) => {
+              const selected = type === option.value
+              const selectedColor = option.value === 'credit' ? 'text-green-700' : 'text-red-700'
+              return (
+                <label
+                  key={option.value}
+                  className={`cursor-pointer rounded-lg px-3 py-2 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-500 ${
+                    selected ? `bg-white shadow-sm ${selectedColor}` : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="type"
+                    value={option.value}
+                    checked={selected}
+                    onChange={(e) => setType(e.target.value)}
+                    className="sr-only"
+                  />
+                  <span className="block text-sm font-semibold">{option.label}</span>
+                  <span className="block text-xs opacity-70">{option.hint}</span>
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">
-              Transaction Type
+            <label htmlFor="amount" className="mb-1.5 block text-sm font-medium text-gray-700">
+              Amount
             </label>
-            <select
-              id="type"
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 bg-white"
-            >
-              <option value="debit">Expense/Purchase (Debit)</option>
-              <option value="credit">Add Money (Credit)</option>
-            </select>
+            <div className="relative">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+              <input
+                id="amount"
+                type="number"
+                step="0.01"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                placeholder="0.00"
+                className={`${inputClass} pl-7`}
+                required
+              />
+            </div>
           </div>
 
           <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
-              Amount
+            <label htmlFor="date" className="mb-1.5 block text-sm font-medium text-gray-700">
+              Transaction Date
             </label>
             <input
-              id="amount"
-              type="number"
-              step="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              placeholder="0.00"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-500 bg-white"
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={`${inputClass} min-h-[50px]`}
               required
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="description" className="mb-1.5 block text-sm font-medium text-gray-700">
             Description
           </label>
           <input
@@ -101,21 +139,7 @@ export default function TransactionForm({ onSubmit, accountName }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g., Grocery shopping, Gas, Transfer from bank"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-500 bg-white"
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-1">
-            Transaction Date
-          </label>
-          <input
-            id="date"
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 bg-white"
+            className={inputClass}
             required
           />
         </div>
@@ -123,7 +147,7 @@ export default function TransactionForm({ onSubmit, accountName }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 font-medium"
+          className="w-full rounded-xl bg-blue-600 px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50"
         >
           {loading ? 'Adding Transaction...' : 'Add Transaction'}
         </button>

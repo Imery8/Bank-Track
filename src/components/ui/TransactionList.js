@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { deleteTransaction } from '@/lib/database'
 import ConfirmDialog from './ConfirmDialog'
+import TransactionIcon from './TransactionIcon'
 
 export default function TransactionList({ transactions, onTransactionDeleted }) {
   const [deletingId, setDeletingId] = useState(null)
@@ -57,47 +58,50 @@ export default function TransactionList({ transactions, onTransactionDeleted }) 
 
   if (transactions.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
+      <div className="py-12 text-center text-gray-500">
         <p>No transactions yet.</p>
       </div>
     )
   }
 
   return (
-    <div className="space-y-2">
-      {transactions.map((transaction) => (
-        <div
-          key={transaction.id}
-          className="bg-white rounded-lg border border-gray-200 p-4 flex justify-between items-center hover:bg-gray-50"
-        >
-          <div className="flex-1">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="font-medium text-gray-900">{transaction.description}</p>
-                <p className="text-sm text-gray-500">{formatDate(transaction.transaction_date)}</p>
-              </div>
-              <div className="text-right">
-                <p
-                  className={`font-semibold ${
-                    transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
-                  }`}
-                >
-                  {transaction.type === 'credit' ? '+' : '-'}
-                  {formatCurrency(transaction.amount)}
-                </p>
-                <p className="text-xs text-gray-400 capitalize">{transaction.type}</p>
-              </div>
+    <div>
+      <ul className="divide-y divide-gray-100">
+        {transactions.map((transaction) => (
+          <li key={transaction.id} className="flex items-center gap-3 py-3">
+            <TransactionIcon type={transaction.type} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-medium text-gray-900">{transaction.description}</p>
+              <p className="text-sm text-gray-500">{formatDate(transaction.transaction_date)}</p>
             </div>
-          </div>
-          <button
-            onClick={() => handleDelete(transaction.id)}
-            disabled={deletingId === transaction.id}
-            className="ml-4 text-red-600 hover:text-red-800 text-sm font-medium disabled:opacity-50"
-          >
-            {deletingId === transaction.id ? 'Deleting...' : 'Delete'}
-          </button>
-        </div>
-      ))}
+            <div className="text-right">
+              <p
+                className={`font-semibold ${
+                  transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
+                }`}
+              >
+                {transaction.type === 'credit' ? '+' : '-'}
+                {formatCurrency(transaction.amount)}
+              </p>
+              <p className="text-xs capitalize text-gray-400">{transaction.type}</p>
+            </div>
+            <button
+              onClick={() => handleDelete(transaction.id)}
+              disabled={deletingId === transaction.id}
+              className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+              aria-label={`Delete ${transaction.description}`}
+            >
+              {deletingId === transaction.id ? (
+                <span className="text-xs font-medium">Deleting...</span>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6" />
+                </svg>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <ConfirmDialog
         isOpen={confirmDelete.show}
