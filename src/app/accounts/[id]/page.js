@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Navigation from '@/components/layout/Navigation'
 import TransactionList from '@/components/ui/TransactionList'
 import TransactionForm from '@/components/forms/TransactionForm'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
 import { getAccounts, getTransactions, createTransaction } from '@/lib/database'
 
 export default function AccountDetailPage() {
@@ -73,9 +74,10 @@ export default function AccountDetailPage() {
     return (
       <div className="min-h-screen bg-gray-50">
         <Navigation />
-        <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-center items-center h-64">
-            <div className="text-gray-500">Loading account...</div>
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <div className="flex h-64 flex-col items-center justify-center gap-3">
+            <LoadingSpinner />
+            <div className="text-sm text-gray-500">Loading account...</div>
           </div>
         </div>
       </div>
@@ -86,12 +88,12 @@ export default function AccountDetailPage() {
     return (
       <div className="min-h-screen bg-gray-50">
         <Navigation />
-        <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <div className="text-center py-12">
-            <div className="text-gray-500 mb-4">Account not found.</div>
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <div className="py-12 text-center">
+            <div className="mb-4 text-gray-500">Account not found.</div>
             <Link
               href="/accounts"
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors"
+              className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
             >
               Back to Accounts
             </Link>
@@ -101,50 +103,49 @@ export default function AccountDetailPage() {
     )
   }
 
-  const balanceColor = account.current_balance >= 0 ? 'text-green-600' : 'text-red-600'
+  const balanceColor = account.current_balance >= 0 ? 'text-white' : 'text-red-200'
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation />
-      <div className="max-w-4xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <Link
-            href="/accounts"
-            className="text-indigo-600 hover:text-indigo-800 text-sm font-medium mb-4 inline-block"
-          >
-            ← Back to Accounts
-          </Link>
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+        <Link
+          href="/accounts"
+          className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          Back to Accounts
+        </Link>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <div className="flex justify-between items-start mb-4">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">{account.name}</h1>
-                <p className="text-gray-600">
-                  Initial Balance: {formatCurrency(account.initial_balance)}
-                </p>
-              </div>
-              <div className="text-right">
-                <p className={`text-3xl font-bold ${balanceColor}`}>
-                  {formatCurrency(account.current_balance)}
-                </p>
-                <p className="text-gray-500">Current Balance</p>
-              </div>
+        <div className="mb-6 rounded-3xl bg-blue-600 p-6 text-white shadow-sm sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <h1 className="truncate text-xl font-bold">{account.name}</h1>
+              <p className="text-sm text-blue-100">
+                Initial Balance: {formatCurrency(account.initial_balance)}
+              </p>
             </div>
+            <div className="sm:text-right">
+              <p className="text-sm font-medium text-blue-100">Current Balance</p>
+              <p className={`text-4xl font-bold tracking-tight ${balanceColor}`}>
+                {formatCurrency(account.current_balance)}
+              </p>
+            </div>
+          </div>
 
-            <div className="flex space-x-3">
-              <button
-                onClick={() => setShowAddForm(!showAddForm)}
-                className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors font-medium"
-              >
-                {showAddForm ? 'Cancel' : 'Add Transaction'}
-              </button>
-              <Link
-                href={`/accounts/${account.id}/add-transaction`}
-                className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors font-medium"
-              >
-                Quick Add
-              </Link>
-            </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
+            <button
+              onClick={() => setShowAddForm(!showAddForm)}
+              className="rounded-xl bg-white px-5 py-3 font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+            >
+              {showAddForm ? 'Cancel' : 'Add Transaction'}
+            </button>
+            <Link
+              href={`/accounts/${account.id}/add-transaction`}
+              className="rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              Quick Add
+            </Link>
           </div>
         </div>
 
@@ -157,9 +158,12 @@ export default function AccountDetailPage() {
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
-            Transaction History ({transactions.length})
+        <div className="rounded-2xl border border-gray-200 bg-white px-5 pb-2 pt-5 shadow-sm sm:px-6">
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-gray-900">
+            Transaction History
+            <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-600">
+              {transactions.length}
+            </span>
           </h2>
           <TransactionList
             transactions={transactions}

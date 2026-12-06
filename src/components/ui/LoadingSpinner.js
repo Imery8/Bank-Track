@@ -7,7 +7,7 @@ export default function LoadingSpinner({ size = 'md' }) {
 
   return (
     <div className="flex justify-center">
-      <div className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-gray-300 border-t-indigo-600`}>
+      <div className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-blue-100 border-t-blue-600`}>
       </div>
     </div>
   )

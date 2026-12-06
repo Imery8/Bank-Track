@@ -1,6 +1,6 @@
 export default function ErrorMessage({ message, onRetry }) {
   return (
-    <div className="bg-red-50 border border-red-200 rounded-md p-4">
+    <div className="rounded-xl border border-red-200 bg-red-50 p-4">
       <div className="flex">
         <div className="flex-shrink-0">
           <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
@@ -12,7 +12,7 @@ export default function ErrorMessage({ message, onRetry }) {
           {onRetry && (
             <button
               onClick={onRetry}
-              className="mt-2 text-sm font-medium text-red-600 hover:text-red-500"
+              className="mt-2 text-sm font-semibold text-red-600 hover:text-red-500"
             >
               Try again
             </button>
